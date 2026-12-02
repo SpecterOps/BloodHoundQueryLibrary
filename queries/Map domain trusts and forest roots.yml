@@ -8,10 +8,8 @@ query: |-
   MATCH (config:Container)
   WHERE config.distinguishedname STARTS WITH 'CN=CONFIGURATION,DC'
   MATCH p=(root:Domain)-[:Contains]->(config)
-  WHERE root.collected = 'true'
   // Optionally also find any other domains in that forest
   OPTIONAL MATCH t = (child:Domain)-[:SameForestTrust*..]->(root)
-  WHERE child.collected = 'true'
   OPTIONAL MATCH boundary=(:Domain)-[:AbuseTGTDelegation|SpoofSIDHistory]->(:Domain)
   RETURN p,t,boundary
   LIMIT 1000
