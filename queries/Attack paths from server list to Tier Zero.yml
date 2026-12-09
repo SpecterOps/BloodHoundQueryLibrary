@@ -29,4 +29,4 @@ query: |-
 revision: 1
 resources:
   - https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748
-acknowledgements: [Duane Michael, @subat0mik]
+acknowledgements: Duane Michael, @subat0mik
