@@ -33,4 +33,4 @@ query: |-
 revision: 1
 resources:
   - https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748
-acknowledgements: [Tom O'Neill, @toneillcodes]
+acknowledgements: Tom O'Neill, @toneillcodes
