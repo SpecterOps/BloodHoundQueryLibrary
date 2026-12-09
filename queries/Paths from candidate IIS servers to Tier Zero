@@ -1,0 +1,36 @@
+name: Paths from candidate IIS servers to Tier Zero
+guid: d449c4f1-f807-45a8-91c5-0ffa2e1e8188
+prebuilt: false
+platforms:
+  - Active Directory
+  - Azure
+category: Cross Platform Attack Paths
+description: >-
+  Shows one- and two-hop attack paths from enabled Windows servers that may
+  run IIS to Tier Zero assets and identities, including hybrid paths.
+  Candidates are inferred from computer and ancestor OU names and
+  descriptions, or from HTTP SPNs on the computer account. For NemesIIS
+  (CVE-2026-142748) response, verify candidates against your IIS inventory
+  and vulnerability assessment, then review their downstream exposure.
+  Check the returned edge types to confirm which paths are traversable
+  in BloodHound.
+query: |-
+  MATCH (c:Computer)
+  WHERE c.enabled = true
+    AND toUpper(c.operatingsystem) CONTAINS 'WINDOWS SERVER'
+
+  OPTIONAL MATCH (ou:OU)-[:Contains*1..]->(c)
+  WITH c, ou
+  WHERE c.name =~ '(?i).*(IIS|WEB|WWW|HTTP|PORTAL|INTRANET).*'
+     OR c.description =~ '(?i).*(IIS|WEB|WWW|HTTP|PORTAL|INTRANET).*'
+     OR ou.name =~ '(?i).*(IIS|WEB|WWW|HTTP|PORTAL|INTRANET).*'
+     OR ou.description =~ '(?i).*(IIS|WEB|WWW|HTTP|PORTAL|INTRANET).*'
+     OR any(spn IN c.serviceprincipalnames WHERE toUpper(spn) STARTS WITH 'HTTP/')
+
+  WITH DISTINCT c
+  MATCH p = (c)-[*1..2]->(:Tag_Tier_Zero)
+  RETURN p
+revision: 1
+resources:
+  - https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748
+acknowledgements: Tom O'Neill, @toneillcodes

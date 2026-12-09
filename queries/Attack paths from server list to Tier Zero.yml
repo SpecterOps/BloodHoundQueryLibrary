@@ -1,0 +1,32 @@
+name: Attack paths from a server list to Tier Zero
+guid: 5cdb7f28-37c4-4f12-9d3a-2e80f6b19ac7
+prebuilt: false
+platforms:
+  - Active Directory
+  - Azure
+category: Cross Platform Attack Paths
+description: >-
+  Shows one, two, and three-hop graph paths from a supplied list of enabled Windows
+  servers to Tier Zero assets and identities, including hybrid paths.
+  For NemesIIS (CVE-2026-142748), use this query to identify attack paths to Tier Zero
+  originating from known IIS servers.
+  Paste one FQDN per line and review the returned edge types for traversability.
+query: |-
+  // Replace the example hostnames with your server FQDNs, one per line.
+  WITH split(toUpper('
+  web01.example.com
+  web02.example.com
+  web03.example.com
+  '), '\n') AS serverFqdns
+
+  MATCH (c:Computer)
+  WHERE toUpper(c.name) IN serverFqdns
+    AND c.enabled = true
+    AND toUpper(c.operatingsystem) CONTAINS 'WINDOWS SERVER'
+
+  MATCH p = (c)-[*1..3]->(:Tag_Tier_Zero)
+  RETURN p
+revision: 1
+resources:
+  - https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748
+acknowledgements: Duane Michael, @subat0mik
