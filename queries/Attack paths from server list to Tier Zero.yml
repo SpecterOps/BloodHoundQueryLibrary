@@ -24,7 +24,7 @@ query: |-
     AND c.enabled = true
     AND toUpper(c.operatingsystem) CONTAINS 'WINDOWS SERVER'
 
-  MATCH p = (c)-[*1..3]->(:Tag_Tier_Zero)
+  MATCH p = (c)-[:AD_ATTACK_PATHS|:AZ_ATTACK_PATHS*1..3]->(:Tag_Tier_Zero)
   RETURN p
 revision: 1
 resources:
