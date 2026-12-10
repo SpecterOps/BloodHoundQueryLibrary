@@ -4,7 +4,7 @@ prebuilt: false
 platforms:
   - Active Directory
   - Azure
-category: Cross Platform Attack Paths
+category: Blast radius
 description: >-
   Shows one-, two-, and three-hop attack paths from enabled computers that may
   run IIS to Tier Zero assets and identities, including hybrid paths.

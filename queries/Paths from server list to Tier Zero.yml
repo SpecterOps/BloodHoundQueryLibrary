@@ -1,10 +1,10 @@
-name: Attack paths from a server list to Tier Zero
+name: Paths from a server list to Tier Zero
 guid: 5cdb7f28-37c4-4f12-9d3a-2e80f6b19ac7
 prebuilt: false
 platforms:
   - Active Directory
   - Azure
-category: Cross Platform Attack Paths
+category: Blast radius
 description: >-
   Shows one, two, and three-hop graph paths from a supplied list of enabled Windows
   servers to Tier Zero assets and identities, including hybrid paths.
@@ -25,7 +25,7 @@ query: |-
 
   MATCH p = (c)-[:ALL_ATTACK_PATHS*1..3]->(:Tag_Tier_Zero)
   RETURN p
-revision: 3
+revision: 2
 resources:
   - https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748
 acknowledgements: Duane Michael, @subat0mik
