@@ -30,9 +30,9 @@ query: |-
      OR any(spn IN c.serviceprincipalnames WHERE toUpper(spn) STARTS WITH 'HTTP/')
 
   WITH DISTINCT c
-  MATCH p = (c)-[:AD_ATTACK_PATHS|:AZ_ATTACK_PATHS*1..2]->(:Tag_Tier_Zero)
+  MATCH p = (c)-[:ALL_ATTACK_PATHS*1..2]->(:Tag_Tier_Zero)
   RETURN p
-revision: 1
+revision: 2
 resources:
   - https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748
 acknowledgements: Tom O'Neill, @toneillcodes

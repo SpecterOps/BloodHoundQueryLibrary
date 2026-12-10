@@ -1,0 +1,26 @@
+name: Paths from computers with IIS_IUSRS group to Tier Zero
+guid: d449c4f1-f807-45a8-91c5-0ffa2e1e8188
+prebuilt: false
+platforms:
+  - Active Directory
+  - Azure
+category: Cross Platform Attack Paths
+description: >-
+  Shows one-, two-, and three-hop attack paths from enabled computers that may
+  run IIS to Tier Zero assets and identities, including hybrid paths.
+  Candidates are inferred from the existence of the local IIS_IUSRS group. 
+  For NemesIIS (CVE-2026-142748) response, verify candidates against your IIS inventory
+  and vulnerability assessment, then review their downstream exposure.
+  Check the returned edge types to confirm which paths are traversable
+  in BloodHound.
+query: |-
+  MATCH (g:ADLocalGroup)-[:LocalToComputer]->(c:Computer)
+    WHERE g.name STARTS WITH "IIS_IUSRS"
+    AND c.enabled = true
+  WITH DISTINCT c
+  MATCH p = (c)-[:ALL_ATTACK_PATHS*1..3]->(:Tag_Tier_Zero)
+  RETURN p
+revision: 1
+resources:
+  - https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748
+acknowledgements: Tom O'Neill, @toneillcodes
