@@ -1,5 +1,5 @@
 name: Paths from computers with IIS_IUSRS group to Tier Zero
-guid: d449c4f1-f807-45a8-91c5-0ffa2e1e8188
+guid: dac68fb7-ed87-4095-aaa8-d0d39e72ceff
 prebuilt: false
 platforms:
   - Active Directory
