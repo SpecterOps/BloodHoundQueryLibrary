@@ -3,7 +3,6 @@ guid: dac68fb7-ed87-4095-aaa8-d0d39e72ceff
 prebuilt: false
 platforms:
   - Active Directory
-  - Azure
 category: Blast radius
 description: >-
   Shows one-, two-, and three-hop attack paths from enabled computers that may
