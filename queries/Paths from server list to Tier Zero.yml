@@ -3,7 +3,6 @@ guid: 5cdb7f28-37c4-4f12-9d3a-2e80f6b19ac7
 prebuilt: false
 platforms:
   - Active Directory
-  - Azure
 category: Blast radius
 description: >-
   Shows one, two, and three-hop graph paths from a supplied list of enabled Windows
