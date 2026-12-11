@@ -4,7 +4,7 @@ prebuilt: false
 platforms:
   - Active Directory
   - Azure
-category: Cross Platform Attack Paths
+category: Blast radius
 description: >-
   Shows one- and two-hop attack paths from enabled Windows servers that may
   run IIS to Tier Zero assets and identities, including hybrid paths.
@@ -20,7 +20,9 @@ query: |-
     AND toUpper(c.operatingsystem) CONTAINS 'WINDOWS SERVER'
 
   OPTIONAL MATCH (ou:OU)-[:Contains*1..]->(c)
-  WITH c, ou
+  OPTIONAL MATCH (c)-[:MemberOf*1..]->(g:Group)
+     WHERE toUpper(g.name) STARTS WITH 'EXCHANGE SERVERS@'  
+  WITH c, ou, g
   WHERE c.name =~ '(?i).*(IIS|WEB|WWW|HTTP|PORTAL|INTRANET).*'
      OR c.description =~ '(?i).*(IIS|WEB|WWW|HTTP|PORTAL|INTRANET).*'
      OR ou.name =~ '(?i).*(IIS|WEB|WWW|HTTP|PORTAL|INTRANET).*'
@@ -28,9 +30,9 @@ query: |-
      OR any(spn IN c.serviceprincipalnames WHERE toUpper(spn) STARTS WITH 'HTTP/')
 
   WITH DISTINCT c
-  MATCH p = (c)-[*1..2]->(:Tag_Tier_Zero)
+  MATCH p = (c)-[:ALL_ATTACK_PATHS*1..2]->(:Tag_Tier_Zero)
   RETURN p
-revision: 1
+revision: 2
 resources:
   - https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748
 acknowledgements: Tom O'Neill, @toneillcodes
